@@ -146,6 +146,21 @@
 		(therapy_visit no)
 		(pcp_visit yes)
 	)
+	
+	(patient
+		(patient_id 7)
+      (patient_name "George Russell")
+      (patient_dob "02/15/1998")
+      (patient_vip no)
+	)
+	(visit_information 
+		(visit_id 4)
+		(patient_id 7)
+		(visit_time 900)
+		(opto_visit yes)
+		(therapy_visit no)
+		(pcp_visit no)
+	)
 )
 
 ;;--------------------------------------
@@ -529,6 +544,7 @@
 
 (defrule yes_early ;rule for if the patient is early/late OR here for therapy/opto
 	(collect_triage (status done))
+	(active_patient (has_visit yes))
 	(or
 		(active_patient (is_early yes))
 		(active_visit (opto_visit yes))
@@ -546,6 +562,7 @@
 
 (defrule no_early ;rule for if the pateint is here for PCP and not early
 	(collect_triage (status done))
+	(active_patient (has_visit yes))
 	(and
 		(active_patient (is_early no))
 		(active_visit (pcp_visit yes))
