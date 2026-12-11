@@ -90,8 +90,8 @@
 	
 	(patient
 		(patient_id 2)
-      (patient_name "Logan Sargeant")
-      (patient_dob "12/31/2000")
+      (patient_name "Lewis Hamilton")
+      (patient_dob "01/07/1985")
       (patient_vip no)
 	)
 	
@@ -112,8 +112,8 @@
 	
 	(patient
 		(patient_id 4)
-      (patient_name "Daniel Ricciardo")
-      (patient_dob "07/01/1989")
+      (patient_name "Alex Albon")
+      (patient_dob "03/23/1996")
       (patient_vip no)
 	)
 	(visit_information 
@@ -233,7 +233,7 @@
 	?a <- (active_visit)
 	
 	=>
-	
+	(printout t "--------" crlf)
 	(printout t "This patient has a visit." crlf)
 	(printout t "Name: " ?name crlf)
 	(printout t "DOB: " ?dob crlf)
@@ -242,6 +242,7 @@
 	(printout t "Optometry Visit?: " ?opto crlf)
 	(printout t "Therapy Visit?: " ?therapy crlf)
 	(printout t "Primary Care Visit?: " ?pcp crlf)
+	(printout t "--------" crlf)
 	
 	(modify ?l (patient_id ?pid)
 				  (patient_vip ?vip)
@@ -276,11 +277,13 @@
 	
 	=>
 	
+	(printout t "--------" crlf)
 	(printout t "This patient is a walk-in and does not have a visit." crlf)
 	(printout t "ID: " ?pid crlf)
 	(printout t "Name: " ?name crlf)
 	(printout t "DOB: " ?dob crlf)
 	(printout t "VIP? " ?vip crlf)
+	(printout t "--------" crlf)
 	
 	(modify ?l (patient_id ?pid)
 				  (patient_vip ?vip)
@@ -300,7 +303,9 @@
 	
 	=>
 	
+	(printout t "--------" crlf)
 	(printout t "This patient is not in the system. Please contact your clinic manager." crlf)
+	(printout t "--------" crlf)
 	(modify ?s (status done))
 )
 
@@ -433,7 +438,6 @@
 
 (defrule no_appt_info ;rule if the patient has no appointment information
 
-	;(collect_triage (status no_appt))
 	?s <- (collect_triage (status chk_sch))
 	
 	?p <- (active_patient)
@@ -452,7 +456,7 @@
 	(modify ?s (status done))
 )
 
-(defrule no_health_event ;rule for is the patient has a symptom related to a heath event today and there are no appts avaliable
+(defrule no_health_event ;rule for if the patient has a symptom related to a heath event today and there are no appts avaliable
 		(and
 			(active_patient (health_event yes))
 			(appt_avaliable (open_appt no))
@@ -468,7 +472,7 @@
 	)
 )
 
-(defrule yes_health_event
+(defrule yes_health_event ;rule for if the patient has a symptom related to a heath event today and there are appts avaliable 
 		(and
 			(active_patient (health_event yes))
 			(appt_avaliable (open_appt yes))
@@ -483,7 +487,7 @@
 	)
 )
 
-(defrule health_event_none
+(defrule health_event_none ;rule for if the patient has no symptom related to a health event
 	(or
 		(and
 			(active_patient (health_event no))
@@ -508,7 +512,7 @@
 ;;--------------------------------------
 ;; HAS APPT. PATIENT WORKFLOW
 
-(defrule has_appt_info
+(defrule has_appt_info ;collects information needed for if the patient has an appointment
 	(collect_triage (status yes_appt))
 	?s <- (collect_triage (status yes_appt))
 	
@@ -523,7 +527,7 @@
 	(modify ?s (status done))
 )
 
-(defrule yes_early
+(defrule yes_early ;rule for if the patient is early/late OR here for therapy/opto
 	(collect_triage (status done))
 	(or
 		(active_patient (is_early yes))
@@ -540,7 +544,7 @@
 
 )
 
-(defrule no_early
+(defrule no_early ;rule for if the pateint is here for PCP and not early
 	(collect_triage (status done))
 	(and
 		(active_patient (is_early no))
@@ -559,16 +563,17 @@
 ;;--------------------------------------
 ;; PRINT ACTION
 
-(defrule triage_priority
+(defrule triage_priority ;prints the triage priority and action
 	(triage (triage_priority ?priority & ~unknown)
 			  (triage_action ?action))
 	
 	(collect_triage (status done))
 	
 	=> 
-	
+	(printout t "--------" crlf)
 	(printout t "Priority: " ?priority crlf
 					"Action: " ?action crlf)
+	(printout t "--------" crlf)
 	
 )
 	
