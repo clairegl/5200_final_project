@@ -1,7 +1,8 @@
 # 5200_final_project
-This is a repository for clairegl's BMIN 5200 Final Project.
+This is a repository for clairegl's BMIN 5200 Final Project. This repo contains, the file for an expert system developled using CLIPS.
 
-The an expert system. 
+## Paper Abstract 
+The triaging and rooming of patients requires consistent decision making to ensure that patients are appropriately prioritized. CYTS is an expert system created for Clinic Y, an employer sponsored health center. The goal of the system is to aid Hosts, those in charge of patient rooming, through the patient triaging workflow. The system incorporates patient and appointment information, as well as patient symptoms to guide Hosts through determining appropriate next steps. Development included addressing challenges on workflow state tracking and patient and appointment representation. The resulting system serves as a minimum viable product (MVP) that demonstrates base functionality of a system to support Host workflow.
 
 ## Scenario Based Validation
 The following scenarios were used to validate the expert system. Each scenario represents a specific decision or interaction between rules.
